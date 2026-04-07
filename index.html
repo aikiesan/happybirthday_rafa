@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Aniversário, Rafuxo!</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Georgia, serif; background: #0a0a0f; color: #fff; overflow: hidden; }
+
+    /* Screens */
+    .screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; transition: opacity 0.8s; }
+    .screen.hidden { opacity: 0; pointer-events: none; }
+
+    /* ── Screen 1: Intro ── */
+    #screen-intro {
+      background: radial-gradient(ellipse at center, #1a0a2e 0%, #0a0a0f 100%);
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    .intro-title { font-size: 0.85rem; letter-spacing: 6px; opacity: 0.45; text-transform: uppercase; }
+
+    .cats-row { display: flex; gap: 5rem; align-items: flex-end; justify-content: center; }
+    .cat-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; animation: catBob 2s ease-in-out infinite; }
+    .cat-wrap:nth-child(2) { animation-delay: 0.6s; }
+    @keyframes catBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .cat-emoji { font-size: 5rem; }
+    .bubble {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 12px;
+      padding: 0.6rem 1rem;
+      font-size: 0.88rem;
+      max-width: 190px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      position: relative;
+    }
+    .bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -8px; left: 50%;
+      transform: translateX(-50%);
+      border: 8px solid transparent;
+      border-top-color: rgba(255,255,255,0.25);
+      border-bottom: none;
+    }
+    .cat-name { font-size: 0.75rem; opacity: 0.55; margin-top: 3px; }
+
+    .btn-domain {
+      padding: 1rem 2.8rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      background: transparent;
+      border: 2px solid #7c3aed;
+      color: #a78bfa;
+      border-radius: 4px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .btn-domain:hover {
+      background: rgba(124,58,237,0.15);
+      box-shadow: 0 0 30px rgba(124,58,237,0.55), 0 0 60px rgba(124,58,237,0.25);
+      transform: scale(1.05);
+    }
+    .btn-domain::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 20%, rgba(167,139,250,0.12) 50%, transparent 80%);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+    .btn-domain:hover::before { transform: translateX(100%); }
+
+    /* ── Screen 2: Domain Expansion ── */
+    #screen-domain { background: #000; flex-direction: column; }
+    #domain-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .domain-text { position: relative; z-index: 10; text-align: center; }
+    .kanji {
+      font-size: 4rem;
+      letter-spacing: 0.6rem;
+      color: #7c3aed;
+      opacity: 0;
+      transition: opacity 1.2s;
+      text-shadow: 0 0 20px #7c3aed, 0 0 50px #7c3aed;
+    }
+    .kanji.show { opacity: 1; }
+    .bday-blast {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: 5px;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: all 0.9s cubic-bezier(0.175,0.885,0.32,1.275);
+      text-shadow: 0 0 12px #a78bfa, 0 0 24px #7c3aed;
+      margin-top: 1.2rem;
+      line-height: 1.4;
+    }
+    .bday-blast.show { opacity: 1; transform: scale(1); }
+
+    /* ── Screen 3: Main ── */
+    #screen-main { overflow-y: auto; display: block; position: fixed; inset: 0; background: #0a0a0f; }
+    #screen-main.hidden { opacity: 0; pointer-events: none; }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at center, #1a0a2e 0%, #0a0a0f 70%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%237c3aed' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-sub { font-size: 0.85rem; letter-spacing: 8px; opacity: 0.45; text-transform: uppercase; margin-bottom: 1rem; }
+    .hero-name {
+      font-size: clamp(4rem, 13vw, 9rem);
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      background: linear-gradient(135deg, #a78bfa, #7c3aed, #4f46e5, #a78bfa);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradShift 4s ease infinite;
+    }
+    @keyframes gradShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    .hero-kanji { font-size: 1.1rem; letter-spacing: 4px; color: #7c3aed; opacity: 0.65; margin-top: 0.5rem; }
+    .hero-love { font-size: 1.1rem; color: #f472b6; margin-top: 0.8rem; letter-spacing: 1px; opacity: 0.9; }
+    .scroll-hint { margin-top: 3rem; opacity: 0.35; font-size: 0.8rem; letter-spacing: 3px; animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:0.35} 50%{opacity:0.75} }
+
+    /* Sections */
+    .section { padding: 5rem 2rem; max-width: 920px; margin: 0 auto; }
+    .section-title {
+      font-size: 1.3rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: #7c3aed;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-title::after { content:''; flex:1; height:1px; background:rgba(124,58,237,0.3); }
+    .section-sep { text-align:center; padding:2rem; opacity:0.15; font-size:1.5rem; letter-spacing:2rem; }
+
+    /* Game */
+    .game-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; }
+    .spirits-count { font-size:0.82rem; letter-spacing:2px; color:#a78bfa; }
+    .game-hint { font-size:0.78rem; opacity:0.45; }
+
+    #game-area {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      background: radial-gradient(ellipse at center, #0f0a1e 0%, #050508 100%);
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .area-bg { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:9rem; opacity:0.03; pointer-events:none; user-select:none; }
+    #bow { position:absolute; left:28px; top:50%; transform:translateY(-50%); font-size:2.5rem; z-index:5; }
+
+    .spirit {
+      position: absolute;
+      font-size: 2.2rem;
+      cursor: pointer;
+      user-select: none;
+      z-index: 3;
+      transition: filter 0.15s;
+    }
+    .spirit:hover { filter: drop-shadow(0 0 10px rgba(124,58,237,0.9)); transform: scale(1.15); }
+    .spirit.hit { animation: spiritHit 0.5s forwards; pointer-events: none; }
+    @keyframes spiritHit { 0%{transform:scale(1);opacity:1} 50%{transform:scale(1.9);opacity:0.5} 100%{transform:scale(0);opacity:0} }
+
+    .arrow { position:absolute; font-size:1.1rem; z-index:4; pointer-events:none; color:#a78bfa; }
+    .particle { position:absolute; width:6px; height:6px; border-radius:50%; pointer-events:none; z-index:6; }
+
+    /* Message cards */
+    #messages-area { display:flex; flex-wrap:wrap; gap:1rem; }
+    .msg-card {
+      background: rgba(124,58,237,0.08);
+      border: 1px solid rgba(124,58,237,0.35);
+      border-radius: 8px;
+      padding: 1rem 1.4rem;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: all 0.5s;
+      flex: 1 1 240px;
+    }
+    .msg-card.revealed { opacity:1; transform:translateY(0); }
+    .msg-lang { font-size:0.68rem; letter-spacing:3px; color:#7c3aed; text-transform:uppercase; margin-bottom:0.4rem; }
+    .msg-text { font-size:0.92rem; line-height:1.65; }
+
+    /* Psychology Report */
+    .report {
+      background: #f5f0e8;
+      color: #1a1a1a;
+      border-radius: 4px;
+      padding: 2.5rem;
+      position: relative;
+      font-family: 'Courier New', monospace;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.6);
+    }
+    .report::before {
+      content: 'CONFIDENCIAL / CONFIDENTIEL';
+      position: absolute;
+      top: 1.2rem; right: 1.2rem;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      color: #cc0000;
+      border: 1px solid #cc0000;
+      padding: 2px 7px;
+      transform: rotate(3deg);
+    }
+    .report-hdr { border-bottom: 2px solid #1a1a1a; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .report-title { font-size: 1rem; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+    .report-sub { font-size: 0.75rem; opacity: 0.6; margin-top: 0.3rem; }
+    .rfield { margin-bottom: 0.9rem; }
+    .rlabel { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.55; }
+    .rvalue { font-size: 0.92rem; margin-top: 0.2rem; }
+    .rsec { margin: 1.4rem 0; }
+    .rsec-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid #ccc; padding-bottom: 0.3rem; margin-bottom: 0.8rem; }
+    .rnote { background: #fff9e6; border-left: 3px solid #f59e0b; padding: 0.5rem 0.8rem; font-size: 0.83rem; margin: 0.75rem 0; font-style: italic; }
+    .rnote.red { background: #fff5f5; border-color: #cc0000; }
+    .rsig { margin-top: 2rem; display: flex; justify-content: flex-end; }
+    .sig-block { text-align: center; }
+    .sig-line { border-bottom: 1px solid #1a1a1a; width: 210px; margin-bottom: 0.35rem; }
+    .sig-name { font-size: 0.77rem; }
+    .report-stamp {
+      position: absolute;
+      bottom: 2rem; left: 2rem;
+      width: 78px; height: 78px;
+      border: 3px solid rgba(124,58,237,0.35);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.48rem;
+      text-align: center;
+      letter-spacing: 1px;
+      color: rgba(124,58,237,0.55);
+      transform: rotate(-18deg);
+      padding: 0.5rem;
+    }
+
+    /* Final */
+    .final { text-align: center; padding: 6rem 2rem; position: relative; overflow: hidden; }
+    .final-text { font-size: 1.45rem; line-height: 2.4; }
+    .final-text span { display: block; }
+    .fr { color: #60a5fa; }
+    .es { color: #34d399; }
+    .en { color: #a78bfa; }
+    .jp { color: #f472b6; }
+
+    /* Confetti */
+    .confetti-piece {
+      position: absolute;
+      top: -10px;
+      animation: confettiFall linear infinite;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(0)     rotate(0deg);   opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     SCREEN 1 — INTRO
+══════════════════════════════════════ -->
+<div id="screen-intro" class="screen">
+  <p class="intro-title">Une surprise pour toi · Una sorpresa para ti</p>
+
+  <div class="cats-row">
+    <div class="cat-wrap">
+      <div class="bubble">Joyeux anniversaire, Rafael!<br>Ouvre vite, s'il te plaît! 🗝️</div>
+      <div class="cat-emoji">🐱</div>
+      <div class="cat-name">Salem 🖤</div>
+    </div>
+    <div class="cat-wrap">
+      <div class="bubble">¡Feliz cumpleaños! ¡Abre esto ahora mismo! 🎁</div>
+      <div class="cat-emoji" style="filter:brightness(2) grayscale(0.1)">🐈</div>
+      <div class="cat-name">Bunny 🤍</div>
+    </div>
+  </div>
+
+  <button class="btn-domain" onclick="openDomain()">⬡ ABRIR DOMÍNIO ⬡</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 2 — DOMAIN EXPANSION
+══════════════════════════════════════ -->
+<div id="screen-domain" class="screen hidden">
+  <canvas id="domain-canvas"></canvas>
+  <div class="domain-text">
+    <div class="kanji" id="kanji">無量空処</div>
+    <div class="bday-blast" id="blast">FELIZ ANIVERSÁRIO<br>RAFUXO</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 3 — MAIN
+══════════════════════════════════════ -->
+<div id="screen-main" class="screen hidden">
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="hero-sub">呪術廻戦 · Expansão de Domínio</p>
+    <h1 class="hero-name">RAFUXO</h1>
+    <p class="hero-kanji">誕生日おめでとう</p>
+    <p class="hero-love">Meu melhor amigo, te amo demais 💜</p>
+    <p class="scroll-hint">↓ role para continuar ↓</p>
+  </section>
+
+  <!-- Archery Game -->
+  <section class="section">
+    <h2 class="section-title">⬡ Arco dos Amaldiçoados</h2>
+    <div class="game-header">
+      <span class="spirits-count" id="spirits-count">7 espíritos amaldiçoados restantes</span>
+      <span class="game-hint">Clique num espírito para atirar 🏹</span>
+    </div>
+
+    <div id="game-area">
+      <div class="area-bg">呪</div>
+      <div id="bow">🏹</div>
+    </div>
+
+    <div id="messages-area"></div>
+  </section>
+
+  <div class="section-sep">· · · · ·</div>
+
+  <!-- Psychology Report -->
+  <section class="section">
+    <h2 class="section-title">⬡ Laudo do Dr. Rafa</h2>
+    <div class="report">
+      <div class="report-stamp">CLINIQUE<br>PSYCHO<br>CURSÉE<br>★</div>
+
+      <div class="report-hdr">
+        <div class="report-title">Laudo de Avaliação Psicológica</div>
+        <div class="report-sub">Prontuário #JJK-0001 · Classificação: SECRETO · Data: 07/04/2026</div>
+      </div>
+
+      <div class="rfield">
+        <div class="rlabel">Nome do Paciente</div>
+        <div class="rvalue">Gojo Satoru (a.k.a. "O Mais Forte", a.k.a. "Aquele Chato com Venda nos Olhos")</div>
+      </div>
+      <div class="rfield">
+        <div class="rlabel">Encaminhado por</div>
+        <div class="rvalue">Geto Suguru — bilhete anexo: "Por favor, alguém conserta esse cara. Imploro."</div>
+      </div>
+      <div class="rfield">
+        <div class="rlabel">Psicólogo Avaliador</div>
+        <div class="rvalue"><strong>Dr. Rafa, Psy.D. &amp; Feiticeiro Licenciado da Mente</strong></div>
+      </div>
+
+      <div class="rsec">
+        <div class="rsec-title">Queixas Principais</div>
+        <ul style="padding-left:1.2rem;line-height:2.1">
+          <li>Incapaz de entrar em qualquer sala sem anunciar que é "o mais forte"</li>
+          <li>Incapacidade patológica de levar qualquer coisa a sério (vide: todas as batalhas)</li>
+          <li>Uso compulsivo de óculos de sol — dentro e fora de casa, vendado, debaixo d'água</li>
+          <li>Gasta ~40% da renda em doces; nega que seja um mecanismo de fuga</li>
+        </ul>
+      </div>
+
+      <div class="rsec">
+        <div class="rsec-title">Observações Clínicas</div>
+        <div class="rnote">
+          "O paciente chegou 25 minutos atrasado, disse 'Desculpa, eu estava sendo infinito,' e então
+          levitou levemente. Optei por não abordar a levitação."
+        </div>
+        <div class="rnote">
+          "Ao ser questionado sobre seus sentimentos em relação a Geto Suguru, o paciente sorriu por
+          11 segundos inteiros, disse 'Próxima pergunta,' e a temperatura da sala caiu 4°C.
+          Diagnóstico: ele está bem. Ele absolutamente NÃO está bem."
+        </div>
+        <div class="rnote">
+          "O paciente apresenta Complexo de Superioridade com Medo Subjacente de Perda, mascarado por
+          bobagem excessiva. Clássico. Também — seu cabelo é genuinamente branco. Confirmei.
+          C'est naturel, apparemment."
+        </div>
+      </div>
+
+      <div class="rsec">
+        <div class="rsec-title">Diagnósticos DSM-JJK</div>
+        <div class="rvalue" style="line-height:2">
+          <strong>296.89</strong> — Transtorno de Sobrecarga Existencial (Poder Demais, Terapia de Menos)<br>
+          <strong>301.81</strong> — Personalidade Narcisista de Feiticeiro, Subtipo Benigno<br>
+          <strong>V62.89</strong> — Consumo Maladaptativo de Doces como Regulação Emocional
+        </div>
+      </div>
+
+      <div class="rsec">
+        <div class="rsec-title">Recomendações de Tratamento</div>
+        <div style="line-height:2.1">
+          1. Sessões semanais — o paciente vai cancelar metade com uma piscadela e sinal de paz<br>
+          2. Diário terapêutico, especificamente sobre Geto. Paciente recusou. Anotado em vermelho.<br>
+          3. Reduzir ingestão de açúcar. Também recusou. Também anotado em vermelho.<br>
+          4. Estimular vulnerabilidade emocional. Paciente riu por três minutos seguidos.<br>
+          5. Aceitar que alguns pacientes transcendem a física e, possivelmente, também a terapia.
+        </div>
+      </div>
+
+      <div class="rsec">
+        <div class="rsec-title">Prognóstico</div>
+        <div class="rnote red">
+          "Reservado. O paciente vai ficar bem. O paciente nunca vai ficar bem. Ele existe numa
+          superposição de bem e não bem — o que é, ironicamente, coerente com o próprio Infinito.
+          C'est la vie, mon ami. C'est la vie."
+        </div>
+      </div>
+
+      <div class="rsig">
+        <div class="sig-block">
+          <div class="sig-line"></div>
+          <div class="sig-name">
+            Dr. Rafa, Psy.D.<br>
+            Clinique Psychologique des Sorts Maudits<br>
+            <em>"Je soigne les âmes, pas les malédictions."</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-sep">· · · · ·</div>
+
+  <!-- Final Message -->
+  <section class="final">
+    <div id="confetti-container" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
+    <div class="final-text">
+      <span class="fr">« Joyeux anniversaire, mon ami. »</span>
+      <span class="es">« Que este año te traiga todo lo que mereces. »</span>
+      <span class="jp">「誕生日おめでとう、ラファエル」</span>
+      <span style="color:#f472b6;font-size:1.6rem;font-weight:bold;">Você é meu melhor amigo e eu te amo demais, Rafuxo! 💜</span>
+      <br>
+      <span style="opacity:0.55;font-size:0.95rem">Salem 🖤 &amp; Bunny 🤍 envoient leurs ronrons.</span>
+      <br><br>
+      <span style="font-size:2.2rem">🏹 🐱 🐈 ⚔️ 🎌</span>
+    </div>
+  </section>
+
+</div><!-- /screen-main -->
+
+<script>
+// ─────────────────────────────────────────
+//  Screen switching
+// ─────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+// ─────────────────────────────────────────
+//  Domain Expansion sequence
+// ─────────────────────────────────────────
+function openDomain() {
+  showScreen('screen-domain');
+  startCanvas();
+
+  setTimeout(() => document.getElementById('kanji').classList.add('show'),   900);
+  setTimeout(() => document.getElementById('blast').classList.add('show'),  2100);
+  setTimeout(() => {
+    showScreen('screen-main');
+    initGame();
+    spawnConfetti();
+  }, 4400);
+}
+
+// ─────────────────────────────────────────
+//  Canvas particle burst
+// ─────────────────────────────────────────
+function startCanvas() {
+  const canvas = document.getElementById('domain-canvas');
+  const ctx    = canvas.getContext('2d');
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const cx = canvas.width  / 2;
+  const cy = canvas.height / 2;
+  const COLORS = ['#7c3aed','#a78bfa','#4f46e5','#6d28d9','#8b5cf6','#c4b5fd','#fff'];
+
+  const particles = Array.from({ length: 220 }, () => makeParticle(cx, cy, COLORS));
+
+  let alive = true;
+  setTimeout(() => { alive = false; }, 4600);
+
+  function loop() {
+    if (!alive) return;
+    ctx.fillStyle = 'rgba(0,0,0,0.07)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.alpha -= p.decay;
+      if (p.alpha <= 0) Object.assign(p, makeParticle(cx, cy, COLORS));
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+function makeParticle(cx, cy, colors) {
+  const angle = Math.random() * Math.PI * 2;
+  const speed = 1.2 + Math.random() * 4.5;
+  return {
+    x: cx, y: cy,
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    r: 1 + Math.random() * 3,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    alpha: 1,
+    decay: 0.007 + Math.random() * 0.012
+  };
+}
+
+// ─────────────────────────────────────────
+//  Archery game
+// ─────────────────────────────────────────
+const SPIRITS = [
+  { e:'👹', lang:'FR', msg:'« Tu es un ami extraordinaire. »',                              x:66, y:18, dx:0.40, dy:0.30 },
+  { e:'💀', lang:'ES', msg:'¡Eres de las personas más divertidas que conozco!',             x:76, y:58, dx:-0.50, dy:0.40 },
+  { e:'👾', lang:'PT', msg:'Seu arco nunca erra — especialmente quando o alvo é a amizade.',x:57, y:74, dx:0.35, dy:-0.50 },
+  { e:'🫥', lang:'FR', msg:'« Que Salem et Bunny te gardent toujours au chaud. »',          x:81, y:38, dx:-0.42, dy:-0.32 },
+  { e:'🌀', lang:'ES', msg:'¡Feliz año nuevo de vida, doctor del alma!',                    x:62, y:50, dx:0.55, dy:0.22 },
+  { e:'🕯️', lang:'FR', msg:'« Ta passion pour l\'animé est une force, mon ami. »',          x:72, y:82, dx:-0.30, dy:-0.58 },
+  { e:'⛩️', lang:'PT', msg:'Expansão de Domínio: Feliz Aniversário! O psicólogo mais forte do mundo existe bem aqui.',
+                                                                                             x:86, y:66, dx:0.22, dy:0.50 },
+];
+
+let spiritsState = [];
+let spiritsLeft  = SPIRITS.length;
+
+function initGame() {
+  const area = document.getElementById('game-area');
+
+  SPIRITS.forEach((data, i) => {
+    const el = document.createElement('div');
+    el.className   = 'spirit';
+    el.textContent = data.e;
+    el.style.left  = data.x + '%';
+    el.style.top   = data.y + '%';
+    area.appendChild(el);
+
+    spiritsState[i] = { el, px: data.x, py: data.y, dx: data.dx, dy: data.dy, alive: true };
+    el.addEventListener('click', () => shoot(i));
+  });
+
+  animSpirits();
+}
+
+function animSpirits() {
+  function loop() {
+    spiritsState.forEach(s => {
+      if (!s.alive) return;
+      s.px += s.dx;
+      s.py += s.dy;
+      if (s.px < 15) { s.px = 15; s.dx =  Math.abs(s.dx); }
+      if (s.px > 92) { s.px = 92; s.dx = -Math.abs(s.dx); }
+      if (s.py <  5) { s.py =  5; s.dy =  Math.abs(s.dy); }
+      if (s.py > 85) { s.py = 85; s.dy = -Math.abs(s.dy); }
+      s.el.style.left = s.px + '%';
+      s.el.style.top  = s.py + '%';
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+function shoot(idx) {
+  const s = spiritsState[idx];
+  if (!s.alive) return;
+  s.alive = false;
+
+  const area      = document.getElementById('game-area');
+  const bow       = document.getElementById('bow');
+  const areaRect  = area.getBoundingClientRect();
+  const bowRect   = bow.getBoundingClientRect();
+  const spritRect = s.el.getBoundingClientRect();
+
+  const sx = bowRect.left   - areaRect.left + bowRect.width  / 2;
+  const sy = bowRect.top    - areaRect.top  + bowRect.height / 2;
+  const ex = spritRect.left - areaRect.left + spritRect.width  / 2;
+  const ey = spritRect.top  - areaRect.top  + spritRect.height / 2;
+
+  const angle = Math.atan2(ey - sy, ex - sx) * 180 / Math.PI;
+
+  const arrow = document.createElement('div');
+  arrow.className = 'arrow';
+  arrow.textContent = '➤';
+  arrow.style.left      = sx + 'px';
+  arrow.style.top       = (sy - 9) + 'px';
+  arrow.style.transform = `rotate(${angle}deg)`;
+  area.appendChild(arrow);
+
+  requestAnimationFrame(() => {
+    arrow.style.transition = 'left 0.36s ease-in, top 0.36s ease-in';
+    arrow.style.left = (ex - 8) + 'px';
+    arrow.style.top  = (ey - 9) + 'px';
+  });
+
+  setTimeout(() => {
+    arrow.remove();
+    s.el.classList.add('hit');
+    burst(ex, ey, area);
+    setTimeout(() => {
+      s.el.remove();
+      spiritsLeft--;
+      const counter = document.getElementById('spirits-count');
+      counter.textContent = spiritsLeft > 0
+        ? `${spiritsLeft} espírito${spiritsLeft !== 1 ? 's' : ''} amaldiçoado${spiritsLeft !== 1 ? 's' : ''} restante${spiritsLeft !== 1 ? 's' : ''}`
+        : '✓ Todos os espíritos eliminados!';
+      revealMsg(idx);
+    }, 500);
+  }, 380);
+}
+
+function burst(x, y, area) {
+  const COLS = ['#7c3aed','#a78bfa','#fff','#f472b6','#60a5fa','#fbbf24'];
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('div');
+    p.className   = 'particle';
+    p.style.left  = x + 'px';
+    p.style.top   = y + 'px';
+    p.style.background = COLS[Math.floor(Math.random() * COLS.length)];
+    area.appendChild(p);
+
+    const ang = (i / 14) * Math.PI * 2;
+    const spd = 30 + Math.random() * 45;
+    requestAnimationFrame(() => {
+      p.style.transition = 'transform 0.6s ease-out, opacity 0.6s';
+      p.style.transform  = `translate(${Math.cos(ang)*spd}px, ${Math.sin(ang)*spd}px)`;
+      p.style.opacity    = '0';
+    });
+    setTimeout(() => p.remove(), 680);
+  }
+}
+
+function revealMsg(idx) {
+  const d    = SPIRITS[idx];
+  const area = document.getElementById('messages-area');
+  const card = document.createElement('div');
+  card.className = 'msg-card';
+  card.innerHTML = `<div class="msg-lang">${d.e} ${d.lang}</div><div class="msg-text">${d.msg}</div>`;
+  area.appendChild(card);
+  requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('revealed')));
+}
+
+// ─────────────────────────────────────────
+//  Confetti
+// ─────────────────────────────────────────
+function spawnConfetti() {
+  const container = document.getElementById('confetti-container');
+  const COLS = ['#7c3aed','#a78bfa','#60a5fa','#34d399','#f472b6','#fbbf24','#fff'];
+  for (let i = 0; i < 65; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    const size = 4 + Math.random() * 8;
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      width: ${size}px; height: ${size}px;
+      background: ${COLS[Math.floor(Math.random()*COLS.length)]};
+      border-radius: ${Math.random()>0.5 ? '50%' : '0'};
+      animation-duration: ${3 + Math.random()*4}s;
+      animation-delay: ${Math.random()*6}s;
+    `;
+    container.appendChild(p);
+  }
+}
+</script>
+</body>
+</html>
